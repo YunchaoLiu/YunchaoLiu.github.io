@@ -1,0 +1,17 @@
+/* First-party visitor aggregate widget, intentionally isolated from layout/nav styles. */
+[data-visitor-widget]{box-sizing:border-box;text-align:left;width:100%;max-width:270px;margin:10px auto 6px;padding:12px;border:1px solid #dce5ed;border-radius:10px;background:#f9fbfd;color:#304454;font-size:12px;line-height:1.4;letter-spacing:normal}
+[data-visitor-widget] *{box-sizing:border-box}
+[data-visitor-widget] .sv-title{font-family:inherit;font-size:13px;font-weight:700;margin:0 0 9px;line-height:1.4;color:#304454;text-transform:none;letter-spacing:.03em}
+[data-visitor-widget] .sv-counts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+[data-visitor-widget] .sv-stat{min-width:0;background:#edf4f8;padding:8px;border-radius:7px}
+[data-visitor-widget] .sv-stat strong{display:block;color:#2c98f0;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
+[data-visitor-widget] .sv-stat small{display:block;color:#627889;font-size:10px;line-height:1.2;margin-top:3px}
+[data-visitor-widget] .sv-subtitle{font-family:inherit;font-size:11px;color:#435565;margin:12px 0 5px;text-transform:none;letter-spacing:normal;font-weight:700;line-height:1.25}
+[data-visitor-widget] .sv-note{margin:8px 0 0;color:#627889;font-size:10px;line-height:1.45;letter-spacing:normal}
+[data-visitor-widget] .sv-list{list-style:none!important;display:block!important;padding:0!important;margin:0!important}
+[data-visitor-widget] .sv-country{display:block!important;margin:0!important;padding:4px 0!important;font-size:11px;line-height:1.2;list-style:none!important}
+[data-visitor-widget] .sv-country-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+[data-visitor-widget] .sv-country-top b{color:#435565;font-variant-numeric:tabular-nums}
+[data-visitor-widget] .sv-track{height:3px;background:#dce7f0;border-radius:3px;overflow:hidden;margin-top:4px}
+[data-visitor-widget] .sv-track span{display:block;height:100%;background:#2c98f0;border-radius:3px}
+@media(max-width:340px){[data-visitor-widget]{padding:9px}[data-visitor-widget] .sv-counts{gap:5px}}
