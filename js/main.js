@@ -96,76 +96,56 @@
 	};
 
 
-	var burgerMenu = function() {
-
-		$('.js-colorlib-nav-toggle').on('click', function(event){
-			event.preventDefault();
-			var $this = $(this);
-
-			if ($('body').hasClass('offcanvas')) {
-				$this.removeClass('active');
-				$('body').removeClass('offcanvas');
-			} else {
-				$this.addClass('active');
-				$('body').addClass('offcanvas');
-			}
-		});
-
-
-
+	// One state owns the mobile drawer; Bootstrap collapse must not toggle its height.
+	var setDrawer = function(open) {
+		var mobile = window.matchMedia('(max-width: 768px)').matches;
+		open = mobile && open;
+		$('body').toggleClass('offcanvas', open);
+		$('.js-colorlib-nav-toggle').toggleClass('active', open)
+			.attr('aria-expanded', String(open))
+			.attr('aria-label', open ? 'Close navigation' : 'Open navigation');
 	};
 
-	// Click outside of offcanvass
+	var burgerMenu = function() {
+		$('.js-colorlib-nav-toggle').on('click', function(event) {
+			event.preventDefault();
+			setDrawer(!$('body').hasClass('offcanvas'));
+		}).on('keydown', function(event) {
+			if (event.key === ' ') { event.preventDefault(); $(this).trigger('click'); }
+		});
+		$(document).on('keydown', function(event) {
+			if (event.key === 'Escape' && $('body').hasClass('offcanvas')) {
+				setDrawer(false); $('.js-colorlib-nav-toggle').focus();
+			}
+		});
+		$(window).on('resize', function() {
+			if (!window.matchMedia('(max-width: 768px)').matches) { setDrawer(false); }
+		});
+	};
+
 	var mobileMenuOutsideClick = function() {
-
-		$(document).click(function (e) {
-	    var container = $("#colorlib-aside, .js-colorlib-nav-toggle");
-	    if (!container.is(e.target) && container.has(e.target).length === 0) {
-
-	    	if ( $('body').hasClass('offcanvas') ) {
-
-    			$('body').removeClass('offcanvas');
-    			$('.js-colorlib-nav-toggle').removeClass('active');
-
-	    	}
-
-	    }
+		$(document).click(function(e) {
+			var container = $('#colorlib-aside, .js-colorlib-nav-toggle');
+			if (!container.is(e.target) && container.has(e.target).length === 0 && $('body').hasClass('offcanvas')) {
+				setDrawer(false);
+			}
 		});
-
-		$(window).scroll(function(){
-			if ( $('body').hasClass('offcanvas') ) {
-
-    			$('body').removeClass('offcanvas');
-    			$('.js-colorlib-nav-toggle').removeClass('active');
-
-	    	}
+		$(window).scroll(function() {
+			if ($('body').hasClass('offcanvas')) { setDrawer(false); }
 		});
-
 	};
 
 	var clickMenu = function() {
-
-		$('#navbar a:not([class="external"])').click(function(event){
-			var section = $(this).data('nav-section'),
-				navbar = $('#navbar');
-
-				if ( $('[data-section="' + section + '"]').length ) {
-			    	$('html, body').animate({
-			        	scrollTop: $('[data-section="' + section + '"]').offset().top - 55
-			    	}, 500);
-			   }
-
-		    if ( navbar.is(':visible')) {
-		    	navbar.removeClass('in');
-		    	navbar.attr('aria-expanded', 'false');
-		    	$('.js-colorlib-nav-toggle').removeClass('active');
-		    }
-
-		    event.preventDefault();
-		    return false;
+		$('#navbar a[data-nav-section]').click(function(event) {
+			var section = $(this).data('nav-section');
+			var target = $('[data-section="' + section + '"]');
+			if (target.length) {
+				setDrawer(false);
+				$('html, body').animate({ scrollTop: target.offset().top - 55 }, 500);
+			}
+			event.preventDefault();
+			return false;
 		});
-
-
 	};
 
 	// Reflect scrolling in navigation

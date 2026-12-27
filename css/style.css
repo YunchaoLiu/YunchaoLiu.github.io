@@ -85,13 +85,19 @@ figure {
   -o-transition: 0.5s;
   transition: 0.5s; }
   @media screen and (max-width: 768px) {
+    #colorlib-page { --mobile-drawer-width: min(300px, calc(100vw - 64px)); }
     #colorlib-aside {
-      width: 300px;
-      -moz-transform: translateX(-300px);
-      -webkit-transform: translateX(-300px);
-      -ms-transform: translateX(-300px);
-      -o-transform: translateX(-300px);
-      transform: translateX(-300px);
+      width: var(--mobile-drawer-width);
+      top: 0;
+      bottom: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      transition: transform 0.5s;
+      transform: translateX(-100%);
       padding-top: 4em; } }
   #colorlib-aside .author-img {
     width: 150px;
@@ -361,6 +367,11 @@ body.offcanvas {
     -ms-transform: translateX(300px);
     -o-transform: translateX(300px);
     transform: translateX(300px); }
+  @media screen and (max-width: 768px) {
+    body.offcanvas #colorlib-aside { width: var(--mobile-drawer-width); }
+    body.offcanvas #colorlib-main, body.offcanvas .colorlib-nav-toggle {
+      transform: translateX(var(--mobile-drawer-width)); }
+  }
 
 .colorlib-narrow-content {
   padding: 0 2.5em; }
