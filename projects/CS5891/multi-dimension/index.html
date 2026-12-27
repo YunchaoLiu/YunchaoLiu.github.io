@@ -2,13 +2,17 @@
 <html lang='en'>
 	<head>
 		<meta charset='utf-8'>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>body { margin: 12px; overflow-wrap: anywhere; } .chart-scroll { width: 100%; overflow-x: auto; } .chart-scroll:focus-visible { outline: 2px solid #2c98f0; }</style>
 		<title>Assignment 4 - Coordinated Views of High-Dimensional Data</title>
 		<script type='text/javascript' src='d3.js'></script>
 	    <link rel="stylesheet" type="text/css" href="basictheme.css">
 	</head>
 	<body>
 		This is an interactive webpage. Drag and draw a box inside any of the scatter plots to see the effect.
-	<script type='text/javascript' src='linked_visualizations.js'></script>
+	<p>Scroll horizontally to view the full chart on smaller screens.</p>
+    <div id="visualization" class="chart-scroll" tabindex="0" role="region" aria-label="Interactive scatter plot and parallel coordinates chart"></div>
+    <script type='text/javascript' src='linked_visualizations.js'></script>
 	<script type='text/javascript'>
 		d3.csv('abalone.csv')
 		  .then(function(data)  {

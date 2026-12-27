@@ -52,7 +52,7 @@ function plot_it()  {
 								})
 						.y(d=>{return parallel_y(d.value)})				
 			
-		d3.select('body').append('svg').attr('width', width).attr('height',height)
+		d3.select('#visualization').append('svg').attr('width', width).attr('height',height)
 		left = d3.select('svg').append('g').attr('id','scatter_plot').attr('transform', 'translate('+padding+','+padding+')')
 		right = d3.select('svg').append('g').attr('id','parallel_plot').attr('transform', 'translate('+(group_width+2*padding)+','+padding+')')
 		

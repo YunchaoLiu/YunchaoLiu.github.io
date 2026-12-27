@@ -238,7 +238,7 @@ figure {
 
 #colorlib-hero {
   min-height: 500px;
-  background: #fff url(../images/loader.gif) no-repeat center center;
+  background: #fff;
   width: 100%;
   float: left;
   margin-bottom: 10em;
@@ -405,7 +405,7 @@ body.offcanvas {
     .colorlib-work,
     .colorlib-about,
     .colorlib-services,
-    .colorlib-gallery
+    .colorlib-gallery,
     .colorlib-contact {
       padding-top: 5em;
       padding-bottom: 8em; } }
@@ -1516,4 +1516,62 @@ body.offcanvas {
 .lightbox-content img {
     max-width: 100%;
     max-height: 80vh;
+}
+
+/* Responsive layout polish: scoped to the current portfolio and its news archive. */
+#colorlib-hero { min-height: 0; margin-bottom: 0; padding-top: 1em; }
+#colorlib-main section:not(#colorlib-hero) { padding-top: 3em; padding-bottom: 3em; }
+#colorlib-main .colorlib-heading { margin-bottom: 1.5em; line-height: 1.4; }
+#colorlib-main .lance-heading { line-height: 1.35; }
+#colorlib-main .heading-meta { line-height: 1.6; }
+#colorlib-main p, #colorlib-main li, #colorlib-main h1, #colorlib-main h2, #colorlib-main h3 { overflow-wrap: anywhere; }
+#colorlib-main .btn { white-space: normal; max-width: 100%; }
+#colorlib-main .divScroll { max-height: 30vh; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; padding-right: .65rem; }
+#colorlib-main #news-list { margin-bottom: .5rem; padding-left: 1.3em; }
+#colorlib-main #news-list li { margin-bottom: .45em; }
+#colorlib-main .news-action { margin-top: 1rem; }
+#colorlib-main .panel-heading a { padding-right: 3em; line-height: 1.4; overflow-wrap: anywhere; }
+#colorlib-main .panel-body { background-size: cover; background-position: center; }
+#colorlib-main .publication-grid, #colorlib-main .photo-grid { display: grid; gap: clamp(16px, 2.2vw, 24px); margin: 0; }
+#colorlib-main .publication-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+#colorlib-main .photo-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); }
+#colorlib-main .publication-grid::before, #colorlib-main .publication-grid::after, #colorlib-main .photo-grid::before, #colorlib-main .photo-grid::after { display: none; }
+#colorlib-main .publication-grid > div, #colorlib-main .photo-grid > div { min-width: 0; width: auto; float: none; padding: 0; }
+#colorlib-main .publication-grid .blog-entry { float: none; margin: 0 0 1.5rem; }
+#colorlib-main .publication-grid .blog-img { display: block; float: none; margin-bottom: 1rem; }
+#colorlib-main .publication-grid .blog-img img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+#colorlib-main .publication-grid .desc h3 { line-height: 1.45; margin-bottom: .8rem; }
+#colorlib-main .publication-grid .desc span { margin-bottom: .6rem; }
+#colorlib-main .photo-grid .gallery-image { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+#colorlib-main .colorlib-contact .colorlib-feature { display: flex; align-items: center; gap: 14px; min-height: 58px; margin-bottom: 1.3em; }
+#colorlib-main .colorlib-contact .colorlib-icon { position: static; flex: 0 0 58px; width: 58px; height: 58px; }
+#colorlib-main .colorlib-contact .colorlib-icon i { height: 58px; font-size: 30px; }
+#colorlib-main .colorlib-contact .colorlib-text { padding: 0; margin: 0; flex: 1; min-width: 0; }
+#colorlib-main .colorlib-contact .colorlib-text p { margin: 0; }
+#colorlib-main > .colorlib-footer { padding: 0 15px 1rem; }
+#colorlib-aside { top: 0; bottom: 0; overflow-y: auto; max-height: 100vh; max-height: 100dvh; }
+#colorlib-page a:focus-visible, .news-page a:focus-visible { outline: 2px solid #2c98f0; outline-offset: 3px; }
+.news-page { box-sizing: border-box; width: min(100%, 920px); margin: 0 auto; padding: clamp(20px, 5vw, 48px); }
+.news-page h1 { margin: .6em 0 1em; font-size: clamp(1.8rem, 3.5vw, 2.4rem); line-height: 1.2; }
+.news-page #full-news-list { padding-left: 1.35em; margin: 0; }
+.news-page #full-news-list li { margin-bottom: .65em; overflow-wrap: anywhere; }
+@media screen and (max-width: 991px) {
+  #colorlib-page { --mobile-drawer-width: min(300px, calc(100vw - 64px)); }
+  #colorlib-aside { width: var(--mobile-drawer-width); top: 0; bottom: 0; height: 100vh; height: 100dvh; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; transform: translateX(-100%); visibility: hidden; transition: transform .5s, visibility 0s .5s; padding-top: 4em; }
+  body.offcanvas #colorlib-aside { width: var(--mobile-drawer-width); transform: translateX(0); visibility: visible; transition: transform .5s, visibility 0s; }
+  #colorlib-main { width: 100%; padding: 0 clamp(15px, 4vw, 28px); }
+  body.offcanvas #colorlib-main, body.offcanvas .colorlib-nav-toggle { transform: translateX(var(--mobile-drawer-width)); }
+  #colorlib-main .colorlib-narrow-content { padding: 0; }
+  .colorlib-nav-toggle { display: flex; justify-content: center; align-items: center; opacity: 1; visibility: visible; left: 8px; top: 8px; padding: 0; width: 44px; height: 44px; background: rgba(255,255,255,.96); border-radius: 5px; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .colorlib-nav-toggle i, .colorlib-nav-toggle i::before, .colorlib-nav-toggle i::after { width: 24px; }
+  #colorlib-hero { padding-top: 1em; }
+  #colorlib-main section:not(#colorlib-hero) { padding-top: 2.5em; padding-bottom: 2.2em; }
+  #colorlib-main .colorlib-heading { margin-bottom: 1em; }
+  #colorlib-main .divScroll { max-height: min(42vh, 22rem); }
+  .js #colorlib-main .animate-box { opacity: 1; animation: none !important; transform: none !important; }
+}
+@media screen and (max-width: 480px) {
+  #colorlib-logo { font-size: clamp(27px, 8vw, 36px); line-height: 1.2; }
+  #colorlib-main .heading-meta { letter-spacing: 2px; }
+  #colorlib-main .publication-grid, #colorlib-main .photo-grid { grid-template-columns: minmax(0, 1fr); }
 }

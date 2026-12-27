@@ -98,7 +98,7 @@
 
 	// One state owns the mobile drawer; Bootstrap collapse must not toggle its height.
 	var setDrawer = function(open) {
-		var mobile = window.matchMedia('(max-width: 768px)').matches;
+		var mobile = window.matchMedia('(max-width: 991px)').matches;
 		open = mobile && open;
 		$('body').toggleClass('offcanvas', open);
 		$('.js-colorlib-nav-toggle').toggleClass('active', open)
@@ -119,7 +119,7 @@
 			}
 		});
 		$(window).on('resize', function() {
-			if (!window.matchMedia('(max-width: 768px)').matches) { setDrawer(false); }
+			if (!window.matchMedia('(max-width: 991px)').matches) { setDrawer(false); }
 		});
 	};
 
@@ -211,6 +211,7 @@
 	};
 
 	var stickyFunction = function() {
+		if (!$("#sticky_item").length || typeof $.fn.stick_in_parent !== 'function') return;
 
 		var h = $('.image-content').outerHeight();
 

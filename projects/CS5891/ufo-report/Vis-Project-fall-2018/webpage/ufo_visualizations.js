@@ -39,7 +39,7 @@ function plot_it() {
     }).entries(ufo_data);
 
     //layout everything
-    let all_svg = d3.selectAll('body').append('svg').attr('id', 'all_svg').attr('width', width).attr('height', height);
+    let all_svg = d3.select('#visualization').append('svg').attr('id', 'all_svg').attr('width', width).attr('height', height);
 
     let map_plot = d3.select('svg').append('g').attr('id', 'map_plot').attr('transform', "translate(" + padding + "," + upper_padding + ")");
 

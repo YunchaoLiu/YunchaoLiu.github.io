@@ -16,8 +16,6 @@
     <link rel="stylesheet" href="../css/bootstrap.css">
     <!-- Flexslider  -->
     <link rel="stylesheet" href="../css/flexslider.css">
-    <!-- Flaticons  -->
-    <link rel="stylesheet" href="../fonts/flaticon/font/flaticon.css">
     <!-- Owl Carousel -->
     <link rel="stylesheet" href="../css/owl.carousel.min.css">
     <link rel="stylesheet" href="../css/owl.theme.default.min.css">
@@ -48,7 +46,7 @@
         }
 
         .gallery-card {
-            width: 300px;
+            width: min(300px, 100%);
             border: 1px solid #ddd;
             border-radius: 8px;
             overflow: hidden;
@@ -58,8 +56,8 @@
             background: #fff;
         }
 
-        .gallery-card:hover {
-            transform: scale(1.05);
+        @media (hover: hover) and (min-width: 640px) {
+            .gallery-card:hover { transform: scale(1.025); }
         }
 
         .gallery-image {
@@ -80,6 +78,7 @@
 <body>
     <div class="container">
         <h2>Photo Gallery</h2>
+        <p><a href="../">&larr; Back to Home</a></p>
         <div class="gallery-container">
             <!-- Gallery Card 1 -->
 
