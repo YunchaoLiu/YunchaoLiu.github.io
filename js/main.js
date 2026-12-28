@@ -290,3 +290,64 @@
 
 }());
 
+
+/* Full photo viewer, home gallery only; no new network dependencies. */
+(function () {
+  'use strict';
+  function initHomePhotos() {
+    var photos = document.querySelectorAll('#colorlib-main section[data-section="gallery"] .photo-grid img.gallery-image');
+    if (!photos.length || document.getElementById('home-photo-viewer')) return;
+    var viewer = document.createElement('dialog');
+    if (typeof viewer.showModal !== 'function') return;
+    viewer.id = 'home-photo-viewer';
+    viewer.setAttribute('aria-label', 'Enlarged photo');
+    var large = document.createElement('img');
+    large.className = 'home-photo-large';
+    large.alt = '';
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'home-photo-close';
+    close.setAttribute('aria-label', 'Close enlarged photo');
+    close.textContent = '\u00d7';
+    viewer.appendChild(large);
+    viewer.appendChild(close);
+    document.body.appendChild(viewer);
+    var activeTrigger = null;
+    function dismiss() {
+      if (viewer.open) viewer.close();
+    }
+    viewer.addEventListener('click', dismiss);
+    viewer.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      dismiss();
+    });
+    viewer.addEventListener('close', function () {
+      document.documentElement.classList.remove('home-photo-viewing');
+      large.removeAttribute('src');
+      if (activeTrigger) activeTrigger.focus({preventScroll:true});
+      activeTrigger = null;
+    });
+    Array.prototype.forEach.call(photos, function (photo) {
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'home-photo-trigger';
+      trigger.setAttribute('aria-label', 'Enlarge photo: ' + photo.alt);
+      photo.parentNode.insertBefore(trigger, photo);
+      trigger.appendChild(photo);
+      trigger.addEventListener('click', function () {
+        activeTrigger = trigger;
+        large.alt = photo.alt;
+        large.src = photo.currentSrc || photo.src;
+        document.documentElement.classList.add('home-photo-viewing');
+        viewer.showModal();
+        close.focus({preventScroll:true});
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHomePhotos, {once:true});
+  } else {
+    initHomePhotos();
+  }
+})();
+
