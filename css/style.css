@@ -1604,7 +1604,7 @@ body.offcanvas {
   #colorlib-main section[data-section] .colorlib-feature .colorlib-icon i { height: 44px; font-size: 25px; }
 }
 @media screen and (max-width: 480px) {
-  #colorlib-main section[data-section] .photo-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #colorlib-main section[data-section] .photo-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }
   #colorlib-main section[data-section] .photo-grid .gallery-image { aspect-ratio: 4/3; }
   #colorlib-main #colorlib-hero .lance-heading { letter-spacing: 3px; }
   #colorlib-main section[data-section] .colorlib-heading { letter-spacing: 3px; }
